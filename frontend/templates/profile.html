@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Verify Your Credentials</h2>
+<form action="{{ url_for('verify_credentials') }}" method="POST" enctype="multipart/form-data">
+    <div class="card p-4 shadow-sm">
+        <div class="mb-3">
+            <label>Skills (Type manually or let AI extract from PDF)</label>
+            <textarea name="skills" class="form-control" placeholder="e.g. Solar, Programming, Accounting">{{ profile.skills }}</textarea>
+            <small class="text-muted">Separate skills with commas.</small>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Educational Attainment (Mandatory)</label>
+            <select name="education" class="form-select" required>
+                <option value="" disabled {% if not profile.education %}selected{% endif %}>Select your level</option>
+                <option value="Elementary Graduate" {% if profile.education == 'Elementary Graduate' %}selected{% endif %}>Elementary Graduate</option>
+                <option value="High School Graduate" {% if profile.education == 'High School Graduate' %}selected{% endif %}>High School Graduate</option>
+                <option value="College Graduate" {% if profile.education == 'College Graduate' %}selected{% endif %}>College Graduate</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Upload Diploma/Certificate (Optional)</label>
+            <input type="file" name="credentials" class="form-control">
+            <p style="font-size: 0.8em; color: #6c757d; margin-top: 5px;">
+                Providing a PDF allows our AI to verify your skills automatically.
+            </p>
+        </div>
+        
+        <button type="submit" class="btn btn-primary w-100">Update Profile</button>
+    </div>
+</form>
+{% endblock %}

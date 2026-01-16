@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<div id="main-content">
+    <div class="container-fluid">
+        <h2 class="mb-4">SDG Training Pathways</h2>
+        <p class="text-muted">Our AI suggests learning these skills to improve your match with sustainable careers:</p>
+        
+        <div class="row mt-4">
+            <div class="col-md-7">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Missing Skills for Your Target Jobs</h5>
+                        <div class="list-group mt-3">
+                            {% for item in pathways %}
+                            <a href="{{ item.link }}" target="_blank" class="list-group-item list-group-item-action border-start border-primary border-4">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1 text-primary">Master {{ item.skill | title }}</h6>
+                                </div>
+                                <small class="text-muted">Click to find real-time seminars and certifications.</small>
+                            </a>
+                            {% endfor %}
+                        </div>
+                        {% if not pathways %}
+                        <div class="alert alert-info mt-2">Go to the Dashboard and click "Find Training" to see specific recommendations!</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                {% if recs %}
+                <div class="card shadow-sm border-success">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">Recommended Platforms</h5>
+                    </div>
+                    <div class="list-group list-group-flush">
+                        {% for r in recs %}
+                        <a href="{{ r.url }}" target="_blank" class="list-group-item list-group-item-action">
+                            <div class="fw-bold">{{ r.name }}</div>
+                            <small class="text-muted">{{ r.desc }}</small>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% else %}
+                <div class="card shadow-sm p-3 bg-light">
+                    <small class="text-center">Input specific skills like <strong>Accounting</strong> or <strong>IT</strong> in your profile to unlock specialized platform links.</small>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

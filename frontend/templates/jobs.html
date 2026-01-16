@@ -1,0 +1,19 @@
+<div class="col-md-4">
+    <h4>Upskilling Needed</h4>
+    <p class="small">Jobs you almost match for:</p>
+    {% for job in recommendations if job.score < 80 and job.score > 20 %}
+    <div class="card mb-2 border-warning">
+        <div class="card-body p-2">
+            <h6 class="mb-1">{{ job.title }}</h6>
+            <p class="small mb-2">Missing: 
+                {% for skill in job.missing.split(',') %}
+                    {% if skill %}
+                    <span class="badge bg-warning text-dark">{{ skill }}</span>
+                    {% endif %}
+                {% endfor %}
+            </p>
+            <a href="{{ url_for('upskilling', need=job.missing) }}" class="btn btn-sm btn-link">Find Training</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>

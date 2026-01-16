@@ -1,0 +1,145 @@
+body {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f4f7f6;
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* --- 1. GLOBAL SETTINGS --- */
+:root {
+    --sdg-blue: #007bff;
+    --sdg-green: #28a745;
+    --sdg-dark: #343a40;
+    --bg-light: #f4f7f6;
+}
+
+/* HERE IS THE BODY BLOCK */
+body {
+    display: flex;              /* This makes the layout flexible */
+    min-height: 100vh;          /* Ensures the page fills the full height */
+    background-color: var(--bg-light);
+    margin: 0;                  /* Removes default browser white space */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#sidebar {
+    width: 260px;
+    background: white;
+    border-right: 1px solid #dee2e6;
+    position: fixed;
+    height: 100vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+#main-content {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    padding: 40px;
+    transition: all 0.3s;
+}
+
+#main-content.full-width {
+    margin-left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav-link {
+    color: #495057;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.nav-link:hover, .nav-link.active {
+    background: #0d6efd;
+    color: white !important;
+}
+
+.login-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+}
+.sidebar a {
+    position: relative;
+    z-index: 999; /* This pulls the buttons to the very front */
+    display: block;
+    padding: 10px;
+}
+/* Add this to the bottom of your style.css */
+.card {
+    border: none;
+    border-radius: 12px;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.border-success {
+    border-top: 4px solid #198754 !important;
+}
+
+.list-group-item {
+    padding: 15px;
+    margin-bottom: 5px;
+    border-radius: 8px !important;
+}
+
+.alert-info {
+    background-color: #e7f1ff;
+    border: none;
+    color: #0c4128;
+}
+/* --- 6. DASHBOARD SPECIFIC STYLES --- */
+
+/* The main title "Recommended SDG Jobs" */
+h3 {
+    color: var(--sdg-dark);
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+/* The "Match Score" Progress Bar */
+.progress {
+    background-color: #e9ecef;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, var(--sdg-green), #20c997); /* Gradient Green */
+    transition: width 1.5s ease-in-out; /* Smooth animation on load */
+}
+
+/* The "Upskilling" Badges (Right Sidebar) */
+.badge.bg-warning {
+    background-color: #fff3cd !important;
+    color: #856404 !important;
+    border: 1px solid #ffeeba;
+}
+
+/* The "Save Job" Button */
+.btn-outline-primary {
+    color: var(--sdg-blue);
+    border-color: var(--sdg-blue);
+    border-radius: 20px;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--sdg-blue);
+    color: white;
+}

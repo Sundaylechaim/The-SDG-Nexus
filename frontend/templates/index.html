@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="card text-center" style="width: 600px;">
+        <h2 class="card-title mb-3">Welcome to SDG Nexus</h2>
+        {% if username %}
+            <p class="mb-3">Hello, <strong>{{ username }}</strong>! Manage your profile and find SDG jobs that match your skills.</p>
+            <a href="{{ url_for('profile') }}" class="btn btn-primary m-2">Edit Profile</a>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-success m-2">View Jobs</a>
+        {% else %}
+            <p class="mb-3">Please login or register to start using SDG Nexus.</p>
+            <a href="{{ url_for('login') }}" class="btn btn-primary m-2">Login</a>
+            <a href="{{ url_for('register') }}" class="btn btn-success m-2">Register</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

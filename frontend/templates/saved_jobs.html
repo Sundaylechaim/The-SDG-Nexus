@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Your Saved SDG Jobs</h3>
+<hr>
+<div class="row">
+    {% for job in jobs %}
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5>{{ job.title }}</h5>
+                <p class="small text-muted">{{ job.location }}</p>
+                <p class="small">Verified Skills Match Found in MariaDB.</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
